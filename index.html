@@ -1,0 +1,2917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBRE Universal Property Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* CBRE Brand Colors */
+            --cbre-primary-green: #00652E;
+            --cbre-light-gray: #F5F5F5;
+            --cbre-medium-gray: #D9D9D6;
+            --cbre-dark-gray: #63666A;
+            --cbre-black: #000000;
+            --cbre-white: #FFFFFF;
+            --cbre-hover-green: #004d23;
+            --cbre-accent-blue: #0066CC;
+            --cbre-accent-orange: #FF6B35;
+            --cbre-accent-purple: #7B2CBF;
+            --cbre-light-green: #E8F5E9;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            overflow: hidden;
+            background: var(--cbre-light-gray);
+        }
+
+        /* Top Navigation Bar */
+        .top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 64px;
+            background: var(--cbre-white);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            gap: 20px;
+        }
+
+        .top-nav .logo {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--cbre-primary-green);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .top-nav .search-bar {
+            flex: 1;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .top-nav .search-bar input {
+            width: 100%;
+            padding: 10px 40px 10px 16px;
+            border: 2px solid var(--cbre-medium-gray);
+            border-radius: 24px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .top-nav .search-bar input:focus {
+            border-color: var(--cbre-primary-green);
+        }
+
+        .top-nav .search-icon {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--cbre-dark-gray);
+        }
+
+        .top-nav .actions {
+            display: flex;
+            gap: 12px;
+            margin-left: auto;
+        }
+
+        .top-nav button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .top-nav .btn-primary {
+            background: var(--cbre-primary-green);
+            color: white;
+        }
+
+        .top-nav .btn-primary:hover {
+            background: var(--cbre-hover-green);
+        }
+
+        .top-nav .btn-secondary {
+            background: var(--cbre-light-gray);
+            color: var(--cbre-dark-gray);
+        }
+
+        .top-nav .btn-secondary:hover {
+            background: var(--cbre-medium-gray);
+        }
+
+        /* Category Selector Bar */
+        .category-bar {
+            position: fixed;
+            top: 64px;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: var(--cbre-white);
+            border-bottom: 2px solid var(--cbre-light-gray);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            gap: 8px;
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+
+        .category-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--cbre-medium-gray);
+            background: white;
+            border-radius: 24px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--cbre-dark-gray);
+        }
+
+        .category-btn:hover {
+            border-color: var(--cbre-primary-green);
+            background: var(--cbre-light-green);
+        }
+
+        .category-btn.active {
+            background: var(--cbre-primary-green);
+            color: white;
+            border-color: var(--cbre-primary-green);
+        }
+
+        .category-btn .badge {
+            background: rgba(255,255,255,0.3);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .category-btn.active .badge {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .category-separator {
+            width: 2px;
+            height: 30px;
+            background: var(--cbre-medium-gray);
+            margin: 0 8px;
+        }
+
+        .map-control-btn-inline {
+            padding: 10px 20px;
+            border: 2px solid var(--cbre-medium-gray);
+            background: white;
+            border-radius: 24px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            color: var(--cbre-dark-gray);
+        }
+
+        .map-control-btn-inline:hover {
+            border-color: var(--cbre-primary-green);
+            background: var(--cbre-light-green);
+        }
+
+        .map-control-btn-inline.active {
+            background: var(--cbre-primary-green);
+            color: white;
+            border-color: var(--cbre-primary-green);
+        }
+
+        /* Main Container */
+        .main-container {
+            position: fixed;
+            top: 124px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+        }
+
+        /* Left Panel - Property List */
+        .property-panel {
+            width: 380px;
+            background: var(--cbre-white);
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--cbre-medium-gray);
+            overflow: hidden;
+        }
+
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            background: var(--cbre-white);
+            border-bottom: 2px solid var(--cbre-light-gray);
+        }
+
+        .tab-nav button {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            background: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--cbre-dark-gray);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab-nav button.active {
+            color: var(--cbre-primary-green);
+            border-bottom-color: var(--cbre-primary-green);
+        }
+
+        .tab-nav button:hover {
+            background: var(--cbre-light-gray);
+        }
+
+        /* Dynamic Filter Bar */
+        .filter-bar {
+            padding: 16px;
+            background: var(--cbre-light-gray);
+            border-bottom: 1px solid var(--cbre-medium-gray);
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .filter-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .filter-bar select,
+        .filter-bar input {
+            padding: 10px 12px;
+            border: 1px solid var(--cbre-medium-gray);
+            border-radius: 6px;
+            font-size: 13px;
+            background: white;
+            outline: none;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .filter-bar select:focus,
+        .filter-bar input:focus {
+            border-color: var(--cbre-primary-green);
+        }
+
+        .filter-count {
+            padding: 12px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--cbre-dark-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .clear-filters {
+            color: var(--cbre-primary-green);
+            font-size: 13px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .clear-filters:hover {
+            text-decoration: underline;
+        }
+
+        /* Property List */
+        .property-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px;
+        }
+
+        .property-card {
+            background: var(--cbre-white);
+            border: 2px solid var(--cbre-medium-gray);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .property-card:hover {
+            border-color: var(--cbre-primary-green);
+            box-shadow: 0 4px 12px rgba(0,101,46,0.15);
+            transform: translateY(-2px);
+        }
+
+        .property-card.selected {
+            border-color: var(--cbre-primary-green);
+            border-width: 3px;
+            box-shadow: 0 4px 16px rgba(0,101,46,0.2);
+        }
+
+        .property-image {
+            width: 100%;
+            height: 140px;
+            background: linear-gradient(135deg, var(--cbre-light-gray) 0%, var(--cbre-medium-gray) 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .property-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--cbre-primary-green);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .category-badge {
+            position: absolute;
+            top: 10px;
+            right: 50px;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .favorite-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 36px;
+            height: 36px;
+            background: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            transition: all 0.2s;
+        }
+
+        .favorite-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .favorite-btn.active {
+            color: #ff4444;
+        }
+
+        .property-info {
+            padding: 14px;
+        }
+
+        .property-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--cbre-primary-green);
+            margin-bottom: 6px;
+        }
+
+        .property-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--cbre-black);
+            margin-bottom: 6px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .property-location {
+            font-size: 13px;
+            color: var(--cbre-dark-gray);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .property-specs {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .spec-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 13px;
+            color: var(--cbre-dark-gray);
+        }
+
+        .property-actions {
+            display: flex;
+            gap: 6px;
+            padding-top: 12px;
+            border-top: 1px solid var(--cbre-light-gray);
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid var(--cbre-medium-gray);
+            background: white;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .action-btn:hover {
+            background: var(--cbre-light-gray);
+            border-color: var(--cbre-primary-green);
+        }
+
+        .action-btn.primary {
+            background: var(--cbre-primary-green);
+            color: white;
+            border-color: var(--cbre-primary-green);
+        }
+
+        .action-btn.primary:hover {
+            background: var(--cbre-hover-green);
+        }
+
+        /* Nearby dropdown menu */
+        .nearby-dropdown {
+            position: fixed;
+            background: white;
+            border: 1px solid var(--cbre-medium-gray);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 10000;
+            min-width: 180px;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 8px 0;
+            display: none;
+        }
+
+        .nearby-dropdown.active {
+            display: block;
+        }
+
+        .nearby-dropdown-item {
+            padding: 10px 16px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+
+        .nearby-dropdown-item:hover {
+            background: var(--cbre-light-gray);
+        }
+
+        /* Route Summary Panel */
+        .route-summary-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            z-index: 9999;
+            min-width: 320px;
+            max-width: 400px;
+            display: none;
+            animation: slideInRight 0.3s ease-out;
+        }
+
+        .route-summary-panel.active {
+            display: block;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .route-summary-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: var(--cbre-dark-gray);
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+
+        .route-summary-close:hover {
+            background: var(--cbre-light-gray);
+        }
+
+        .route-summary-header {
+            background: linear-gradient(135deg, var(--cbre-primary-green), var(--cbre-hover-green));
+            color: white;
+            padding: 20px 24px;
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .route-summary-header span {
+            font-size: 28px;
+        }
+
+        .route-summary-header h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .route-summary-content {
+            padding: 20px 24px;
+        }
+
+        .route-summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--cbre-light-gray);
+        }
+
+        .route-summary-item:last-of-type {
+            border-bottom: none;
+        }
+
+        .route-label {
+            font-size: 14px;
+            color: var(--cbre-dark-gray);
+            font-weight: 500;
+        }
+
+        .route-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--cbre-primary-green);
+        }
+
+        .route-summary-note {
+            margin-top: 16px;
+            padding: 12px;
+            background: #E8F5E9;
+            border-radius: 8px;
+            font-size: 13px;
+            color: var(--cbre-dark-gray);
+            text-align: center;
+        }
+
+        .route-summary-tip {
+            margin-top: 12px;
+            padding: 12px;
+            background: var(--cbre-light-gray);
+            border-radius: 8px;
+            font-size: 12px;
+            color: var(--cbre-dark-gray);
+        }
+
+        /* Map Panel */
+        .map-panel {
+            flex: 1;
+            position: relative;
+        }
+
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Property Details Panel */
+        .property-details-panel {
+            position: fixed;
+            right: -500px;
+            top: 124px;
+            bottom: 0;
+            width: 500px;
+            max-width: 90vw;
+            background: white;
+            box-shadow: -4px 0 20px rgba(0,0,0,0.15);
+            transition: right 0.3s ease;
+            z-index: 900;
+            overflow-y: auto;
+        }
+
+        .property-details-panel.active {
+            right: 0;
+        }
+
+        .details-header {
+            position: sticky;
+            top: 0;
+            background: white;
+            padding: 20px;
+            border-bottom: 2px solid var(--cbre-light-gray);
+            z-index: 10;
+        }
+
+        .details-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: var(--cbre-light-gray);
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .details-close:hover {
+            background: var(--cbre-medium-gray);
+        }
+
+        .details-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, var(--cbre-light-gray) 0%, var(--cbre-medium-gray) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 72px;
+        }
+
+        .details-content {
+            padding: 24px;
+        }
+
+        .details-price {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--cbre-primary-green);
+            margin-bottom: 12px;
+        }
+
+        .details-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--cbre-black);
+        }
+
+        .details-location {
+            font-size: 15px;
+            color: var(--cbre-dark-gray);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .detail-card {
+            background: var(--cbre-light-gray);
+            padding: 16px;
+            border-radius: 8px;
+        }
+
+        .detail-card label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--cbre-dark-gray);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .detail-card .value {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--cbre-black);
+        }
+
+        .details-section {
+            margin-bottom: 24px;
+        }
+
+        .details-section h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--cbre-dark-gray);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .details-description {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--cbre-dark-gray);
+        }
+
+        .details-actions {
+            position: sticky;
+            bottom: 0;
+            background: white;
+            padding: 20px;
+            border-top: 2px solid var(--cbre-light-gray);
+            display: flex;
+            gap: 12px;
+        }
+
+        .details-actions button {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .details-actions .btn-primary {
+            background: var(--cbre-primary-green);
+            color: white;
+        }
+
+        .details-actions .btn-primary:hover {
+            background: var(--cbre-hover-green);
+        }
+
+        .details-actions .btn-secondary {
+            background: var(--cbre-light-gray);
+            color: var(--cbre-dark-gray);
+            border: 2px solid var(--cbre-medium-gray);
+        }
+
+        .details-actions .btn-secondary:hover {
+            background: var(--cbre-medium-gray);
+        }
+
+        /* Tools Tab Content */
+        .tools-panel {
+            display: none;
+            padding: 20px;
+            overflow-y: auto;
+            height: 100%;
+        }
+
+        .tools-panel.active {
+            display: block;
+        }
+
+        .tool-section {
+            background: white;
+            border: 1px solid var(--cbre-medium-gray);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .tool-section h3 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tool-section .form-group {
+            margin-bottom: 12px;
+        }
+
+        .tool-section .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .tool-section label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--cbre-dark-gray);
+            margin-bottom: 6px;
+        }
+
+        .tool-section input,
+        .tool-section select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--cbre-medium-gray);
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .tool-section input:focus,
+        .tool-section select:focus {
+            border-color: var(--cbre-primary-green);
+        }
+
+        .tool-section button {
+            width: 100%;
+            padding: 12px;
+            background: var(--cbre-primary-green);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        .tool-section button:hover {
+            background: var(--cbre-hover-green);
+        }
+
+        /* Empty State */
+        .empty-state {
+            padding: 60px 20px;
+            text-align: center;
+            color: var(--cbre-dark-gray);
+        }
+
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            font-size: 14px;
+        }
+
+        /* Loading State */
+        .loading {
+            padding: 40px;
+            text-align: center;
+            color: var(--cbre-dark-gray);
+        }
+
+        /* Scrollbar styling */
+        .property-list::-webkit-scrollbar,
+        .property-details-panel::-webkit-scrollbar,
+        .tools-panel::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .property-list::-webkit-scrollbar-track,
+        .property-details-panel::-webkit-scrollbar-track,
+        .tools-panel::-webkit-scrollbar-track {
+            background: var(--cbre-light-gray);
+        }
+
+        .property-list::-webkit-scrollbar-thumb,
+        .property-details-panel::-webkit-scrollbar-thumb,
+        .tools-panel::-webkit-scrollbar-thumb {
+            background: var(--cbre-medium-gray);
+            border-radius: 3px;
+        }
+
+        .property-list::-webkit-scrollbar-thumb:hover,
+        .property-details-panel::-webkit-scrollbar-thumb:hover,
+        .tools-panel::-webkit-scrollbar-thumb:hover {
+            background: var(--cbre-dark-gray);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .property-panel {
+                width: 100%;
+                position: absolute;
+                z-index: 950;
+                left: -100%;
+                transition: left 0.3s ease;
+            }
+
+            .property-panel.mobile-open {
+                left: 0;
+            }
+
+            .category-bar {
+                padding: 0 10px;
+            }
+
+            .category-btn {
+                font-size: 13px;
+                padding: 8px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <div class="top-nav">
+        <div class="logo">🏢 CBRE Universal Platform</div>
+        <div class="search-bar">
+            <input type="text" id="global-search" placeholder="Search properties...">
+            <span class="search-icon">🔍</span>
+        </div>
+        <div class="actions">
+            <button class="btn-secondary" id="collections-btn" onclick="showCollections()">📁 Collections</button>
+            <button class="btn-primary" onclick="showShareMenu()">📤 Share</button>
+        </div>
+    </div>
+
+    <!-- Category Selector Bar -->
+    <div class="category-bar" id="category-bar">
+        <!-- Categories will be dynamically loaded -->
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Left Panel -->
+        <div class="property-panel">
+            <!-- Tab Navigation -->
+            <div class="tab-nav">
+                <button class="active" onclick="switchTab('properties')">Properties</button>
+                <button onclick="switchTab('tools')">Tools</button>
+                <button onclick="switchTab('favorites')">Favorites</button>
+            </div>
+
+            <!-- Properties Tab -->
+            <div id="properties-tab">
+                <!-- Dynamic Filters -->
+                <div class="filter-bar" id="filter-bar">
+                    <!-- Filters will be dynamically loaded based on category -->
+                </div>
+
+                <!-- Property Count -->
+                <div class="filter-count">
+                    <span id="property-count">0 Properties</span>
+                    <span class="clear-filters" onclick="clearFilters()">Clear Filters</span>
+                </div>
+
+                <!-- Property List -->
+                <div class="property-list" id="property-list">
+                    <div class="loading">Loading properties...</div>
+                </div>
+            </div>
+
+            <!-- Tools Tab -->
+            <div id="tools-tab" class="tools-panel">
+                <!-- Route Planner -->
+                <div class="tool-section">
+                    <h3>🚗 Route Planner</h3>
+                    <div class="form-group">
+                        <label>Start Location</label>
+                        <input type="text" id="route-start" placeholder="Enter address">
+                        <button onclick="useMyLocation()" style="margin-top: 8px; background: var(--cbre-light-gray); color: var(--cbre-dark-gray);">
+                            📍 Use My Current Location
+                        </button>
+                    </div>
+                    <div class="form-group">
+                        <label>End Location</label>
+                        <input type="text" id="route-end" placeholder="Enter address or select property">
+                    </div>
+                    <div class="form-group">
+                        <label>Travel Mode</label>
+                        <select id="route-mode">
+                            <option value="DRIVING">🚗 Driving</option>
+                            <option value="WALKING">🚶 Walking</option>
+                            <option value="TRANSIT">🚇 Public Transit</option>
+                            <option value="BICYCLING">🚴 Bicycling</option>
+                        </select>
+                    </div>
+                    <button onclick="calculateRoute()">🗺️ Calculate Route</button>
+                    <button onclick="clearRoute()" style="margin-top: 8px; background: var(--cbre-light-gray); color: var(--cbre-dark-gray);">
+                        Clear Route
+                    </button>
+                </div>
+
+                <!-- Category-Specific Tools -->
+                <div id="category-tools">
+                    <!-- Will be dynamically loaded based on category -->
+                </div>
+            </div>
+
+            <!-- Favorites Tab -->
+            <div id="favorites-tab" class="tools-panel">
+                <div class="property-list" id="favorites-list">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">❤️</div>
+                        <h3>No Favorites Yet</h3>
+                        <p>Click the heart icon on properties to save them here</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Panel -->
+        <div class="map-panel">
+            <div id="map"></div>
+        </div>
+    </div>
+
+    <!-- Property Details Panel -->
+    <div class="property-details-panel" id="details-panel">
+        <button class="details-close" onclick="closeDetails()">×</button>
+        <div class="details-image" id="details-image">🏢</div>
+        <div class="details-content">
+            <div class="details-price" id="details-price"></div>
+            <div class="details-title" id="details-title"></div>
+            <div class="details-location" id="details-location"></div>
+
+            <div class="details-grid" id="details-grid">
+                <!-- Dynamic grid based on category -->
+            </div>
+
+            <div class="details-section">
+                <h3>Description</h3>
+                <div class="details-description" id="details-description"></div>
+            </div>
+
+            <div class="details-section">
+                <h3>🔍 Find Nearby</h3>
+                <div id="details-nearby-actions" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px;">
+                    <!-- Will be populated dynamically based on category -->
+                </div>
+            </div>
+        </div>
+
+        <div class="details-actions">
+            <button class="btn-primary" onclick="shareProperty()">📤 Share</button>
+            <button class="btn-secondary" onclick="getDirections()">🚗 Directions</button>
+            <button class="btn-secondary" onclick="addToCollection()">📁 Add to Collection</button>
+        </div>
+    </div>
+
+    <!-- Nearby Dropdown Menu -->
+    <div class="nearby-dropdown" id="nearby-dropdown">
+        <!-- Will be populated dynamically -->
+    </div>
+
+    <!-- Route Summary Panel -->
+    <div class="route-summary-panel" id="route-summary-panel">
+        <button class="route-summary-close" onclick="closeRouteSummary()">×</button>
+        <div class="route-summary-header">
+            <span id="route-summary-icon">🚗</span>
+            <h3 id="route-summary-title">Route Calculated</h3>
+        </div>
+        <div class="route-summary-content">
+            <div class="route-summary-item">
+                <span class="route-label">📏 Distance:</span>
+                <span class="route-value" id="route-distance">-</span>
+            </div>
+            <div class="route-summary-item">
+                <span class="route-label">⏱️ Duration:</span>
+                <span class="route-value" id="route-duration">-</span>
+            </div>
+            <div class="route-summary-item">
+                <span class="route-label">🚦 Mode:</span>
+                <span class="route-value" id="route-mode">-</span>
+            </div>
+            <div class="route-summary-note">
+                Route is shown in green on the map.
+            </div>
+            <div class="route-summary-tip">
+                💡 Tip: Go to Tools tab to change travel mode or clear route.
+            </div>
+        </div>
+    </div>
+
+    <!-- Load Config and Data First -->
+    <script src="config.js"></script>
+
+    <!-- Load Google Maps with API key from config -->
+    <script>
+        (function() {
+            const script = document.createElement('script');
+            script.src = `https://maps.googleapis.com/maps/api/js?key=${MAP_CONFIG.apiKey}&libraries=places,geometry,drawing&callback=initMap`;
+            script.async = true;
+            script.defer = true;
+            document.head.appendChild(script);
+        })();
+    </script>
+
+    <script>
+        // ============================================
+        // CATEGORY CONFIGURATION SYSTEM
+        // ============================================
+
+        const CATEGORIES = {
+            residential: {
+                id: 'residential',
+                name: 'Residential',
+                icon: '🏘️',
+                color: '#00652E',
+                dataSource: 'data/properties_data.js', // Uses existing residential data
+                filters: [
+                    {
+                        id: 'city',
+                        label: 'City',
+                        type: 'select',
+                        options: ['all', 'Bangalore', 'Hyderabad']
+                    },
+                    {
+                        id: 'bhk',
+                        label: 'BHK',
+                        type: 'select',
+                        options: ['all', '1', '2', '3', '4', '5+']
+                    },
+                    {
+                        id: 'price',
+                        label: 'Price',
+                        type: 'select',
+                        options: ['all', '0-50', '50-100', '100-200', '200+']
+                    },
+                    {
+                        id: 'sort',
+                        label: 'Sort By',
+                        type: 'select',
+                        options: ['default', 'price-asc', 'price-desc', 'area-desc']
+                    }
+                ],
+                specs: [
+                    { key: 'configuration', label: 'Configuration', icon: '🏠' },
+                    { key: 'area_sq_ft', label: 'Area', icon: '📐', suffix: ' sqft' },
+                    { key: 'bathrooms', label: 'Bathrooms', icon: '🚿' },
+                    { key: 'balcony', label: 'Balcony', icon: '🌿' }
+                ],
+                priceLabel: 'Price',
+                priceField: 'price',
+                tools: [
+                    {
+                        id: 'school-nearby',
+                        name: 'Schools Nearby',
+                        icon: '🎓',
+                        type: 'nearby',
+                        category: 'school'
+                    },
+                    {
+                        id: 'hospital-nearby',
+                        name: 'Hospitals Nearby',
+                        icon: '🏥',
+                        type: 'nearby',
+                        category: 'hospital'
+                    },
+                    {
+                        id: 'metro-nearby',
+                        name: 'Metro Nearby',
+                        icon: '🚇',
+                        type: 'nearby',
+                        category: 'transit_station'
+                    }
+                ]
+            },
+            commercial: {
+                id: 'commercial',
+                name: 'Commercial',
+                icon: '🏢',
+                color: '#0066CC',
+                dataSource: null, // Will be loaded dynamically
+                filters: [
+                    {
+                        id: 'city',
+                        label: 'City',
+                        type: 'select',
+                        options: ['all', 'Bangalore', 'Hyderabad', 'Mumbai']
+                    },
+                    {
+                        id: 'grade',
+                        label: 'Grade',
+                        type: 'select',
+                        options: ['all', 'A', 'B', 'C']
+                    },
+                    {
+                        id: 'area',
+                        label: 'Area (sqft)',
+                        type: 'select',
+                        options: ['all', '0-1000', '1000-5000', '5000-10000', '10000+']
+                    },
+                    {
+                        id: 'sort',
+                        label: 'Sort By',
+                        type: 'select',
+                        options: ['default', 'price-asc', 'price-desc', 'area-desc']
+                    }
+                ],
+                specs: [
+                    { key: 'total_floors', label: 'Total Floors', icon: '🏗️' },
+                    { key: 'carpet_area', label: 'Carpet Area', icon: '📐', suffix: ' sqft' },
+                    { key: 'workstations', label: 'Workstations', icon: '💼' },
+                    { key: 'parking', label: 'Parking', icon: '🅿️' }
+                ],
+                priceLabel: 'Lease/Month',
+                priceField: 'lease_price',
+                tools: [
+                    {
+                        id: 'transit-access',
+                        name: 'Transit Access',
+                        icon: '🚇',
+                        type: 'nearby',
+                        category: 'transit_station'
+                    },
+                    {
+                        id: 'food-courts',
+                        name: 'Food Courts',
+                        icon: '🍽️',
+                        type: 'nearby',
+                        category: 'restaurant'
+                    }
+                ]
+            },
+            retail: {
+                id: 'retail',
+                name: 'Retail',
+                icon: '🏬',
+                color: '#FF6B35',
+                dataSource: null,
+                filters: [
+                    {
+                        id: 'city',
+                        label: 'City',
+                        type: 'select',
+                        options: ['all', 'Bangalore', 'Hyderabad', 'Mumbai', 'Delhi']
+                    },
+                    {
+                        id: 'type',
+                        label: 'Type',
+                        type: 'select',
+                        options: ['all', 'High Street', 'Mall', 'Standalone']
+                    },
+                    {
+                        id: 'frontage',
+                        label: 'Frontage',
+                        type: 'select',
+                        options: ['all', 'Corner', 'Mid-block', 'End-cap']
+                    },
+                    {
+                        id: 'sort',
+                        label: 'Sort By',
+                        type: 'select',
+                        options: ['default', 'price-asc', 'price-desc', 'area-desc']
+                    }
+                ],
+                specs: [
+                    { key: 'store_area', label: 'Store Area', icon: '📐', suffix: ' sqft' },
+                    { key: 'frontage_width', label: 'Frontage', icon: '↔️', suffix: ' ft' },
+                    { key: 'floor_level', label: 'Floor', icon: '🏢' },
+                    { key: 'footfall', label: 'Footfall', icon: '👥' }
+                ],
+                priceLabel: 'Rent/sqft',
+                priceField: 'rent_per_sqft',
+                tools: [
+                    {
+                        id: 'footfall-analysis',
+                        name: 'Footfall Analysis',
+                        icon: '📊',
+                        type: 'analysis'
+                    },
+                    {
+                        id: 'competitor-map',
+                        name: 'Competitor Mapping',
+                        icon: '🎯',
+                        type: 'nearby',
+                        category: 'store'
+                    }
+                ]
+            },
+            industrial: {
+                id: 'industrial',
+                name: 'Industrial',
+                icon: '🏭',
+                color: '#7B2CBF',
+                dataSource: null,
+                filters: [
+                    {
+                        id: 'city',
+                        label: 'City',
+                        type: 'select',
+                        options: ['all', 'Bangalore', 'Chennai', 'Pune']
+                    },
+                    {
+                        id: 'power',
+                        label: 'Power Load',
+                        type: 'select',
+                        options: ['all', '0-100kW', '100-500kW', '500kW+']
+                    },
+                    {
+                        id: 'height',
+                        label: 'Clear Height',
+                        type: 'select',
+                        options: ['all', '0-20ft', '20-30ft', '30ft+']
+                    }
+                ],
+                specs: [
+                    { key: 'built_area', label: 'Built Area', icon: '📐', suffix: ' sqft' },
+                    { key: 'clear_height', label: 'Clear Height', icon: '📏', suffix: ' ft' },
+                    { key: 'power_load', label: 'Power', icon: '⚡', suffix: ' kW' },
+                    { key: 'loading_docks', label: 'Docks', icon: '🚚' }
+                ],
+                priceLabel: 'Lease/Year',
+                priceField: 'lease_yearly',
+                tools: []
+            },
+            warehouse: {
+                id: 'warehouse',
+                name: 'Warehouse',
+                icon: '📦',
+                color: '#F59E0B',
+                dataSource: null,
+                filters: [
+                    {
+                        id: 'city',
+                        label: 'City',
+                        type: 'select',
+                        options: ['all', 'Bangalore', 'Chennai', 'Hyderabad']
+                    },
+                    {
+                        id: 'type',
+                        label: 'Type',
+                        type: 'select',
+                        options: ['all', 'Ambient', 'Cold Storage', 'Bonded']
+                    },
+                    {
+                        id: 'area',
+                        label: 'Area',
+                        type: 'select',
+                        options: ['all', '0-10k', '10k-50k', '50k+']
+                    }
+                ],
+                specs: [
+                    { key: 'storage_area', label: 'Storage Area', icon: '📐', suffix: ' sqft' },
+                    { key: 'dock_doors', label: 'Dock Doors', icon: '🚪' },
+                    { key: 'racking_height', label: 'Racking', icon: '📦', suffix: ' ft' },
+                    { key: 'yard_space', label: 'Yard', icon: '🅿️', suffix: ' sqft' }
+                ],
+                priceLabel: 'Cost/sqft',
+                priceField: 'cost_per_sqft',
+                tools: []
+            },
+            land: {
+                id: 'land',
+                name: 'Land',
+                icon: '🏞️',
+                color: '#10B981',
+                dataSource: null,
+                filters: [
+                    {
+                        id: 'city',
+                        label: 'City',
+                        type: 'select',
+                        options: ['all', 'Bangalore', 'Hyderabad', 'Chennai']
+                    },
+                    {
+                        id: 'zoning',
+                        label: 'Zoning',
+                        type: 'select',
+                        options: ['all', 'Residential', 'Commercial', 'Mixed Use', 'Industrial']
+                    },
+                    {
+                        id: 'area',
+                        label: 'Area',
+                        type: 'select',
+                        options: ['all', '0-1 acre', '1-5 acre', '5+ acre']
+                    }
+                ],
+                specs: [
+                    { key: 'plot_area', label: 'Plot Area', icon: '📐', suffix: ' acres' },
+                    { key: 'fsi', label: 'FSI', icon: '🏗️' },
+                    { key: 'road_width', label: 'Road Width', icon: '🛣️', suffix: ' ft' },
+                    { key: 'corner_plot', label: 'Corner Plot', icon: '📍' }
+                ],
+                priceLabel: 'Price/Acre',
+                priceField: 'price_per_acre',
+                tools: []
+            }
+        };
+
+        // ============================================
+        // GLOBAL VARIABLES
+        // ============================================
+
+        let map;
+        let markers = [];
+        let allProperties = {};  // Organized by category
+        let currentCategory = 'residential';
+        let filteredProperties = [];
+        let selectedProperty = null;
+        let favorites = {};  // Organized by category
+        let collections = [];
+        let drawingManager = null;
+        let overlays = [];
+        let directionsService;
+        let directionsRenderer;
+        let placesService;
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+
+        function initMap() {
+            console.log('Initializing CBRE Universal Platform...');
+
+            // Create map with beautiful modern styling
+            map = new google.maps.Map(document.getElementById('map'), {
+                center: { lat: 12.9716, lng: 77.5946 },
+                zoom: 12,
+                mapTypeControl: true,
+                streetViewControl: true,
+                fullscreenControl: true,
+                mapTypeId: 'roadmap',
+                tilt: 0,  // Start with 2D, toggle to 3D
+                heading: 0,
+                styles: [
+                    // Water - Beautiful blue
+                    {
+                        featureType: 'water',
+                        elementType: 'geometry',
+                        stylers: [{ color: '#a8d5ff' }]
+                    },
+                    {
+                        featureType: 'water',
+                        elementType: 'labels.text.fill',
+                        stylers: [{ color: '#2c5aa0' }]
+                    },
+                    // Landscape - Soft green
+                    {
+                        featureType: 'landscape',
+                        elementType: 'geometry',
+                        stylers: [{ color: '#f0f4e8' }]
+                    },
+                    // Parks - Vibrant green
+                    {
+                        featureType: 'poi.park',
+                        elementType: 'geometry',
+                        stylers: [{ color: '#a8e6a3' }]
+                    },
+                    {
+                        featureType: 'poi.park',
+                        elementType: 'labels.text.fill',
+                        stylers: [{ color: '#2d5f2e' }]
+                    },
+                    // Roads - Clean and visible
+                    {
+                        featureType: 'road',
+                        elementType: 'geometry',
+                        stylers: [{ color: '#ffffff' }]
+                    },
+                    {
+                        featureType: 'road',
+                        elementType: 'geometry.stroke',
+                        stylers: [{ color: '#d9d9d9' }]
+                    },
+                    {
+                        featureType: 'road.highway',
+                        elementType: 'geometry',
+                        stylers: [{ color: '#ffe4b5' }]
+                    },
+                    {
+                        featureType: 'road.highway',
+                        elementType: 'geometry.stroke',
+                        stylers: [{ color: '#ffa500' }]
+                    },
+                    // Buildings - Modern gray
+                    {
+                        featureType: 'poi.business',
+                        stylers: [{ visibility: 'off' }]
+                    },
+                    {
+                        featureType: 'poi',
+                        elementType: 'labels.icon',
+                        stylers: [{ visibility: 'off' }]
+                    },
+                    // Transit - Subtle
+                    {
+                        featureType: 'transit',
+                        elementType: 'geometry',
+                        stylers: [{ color: '#e5e5e5' }]
+                    },
+                    {
+                        featureType: 'transit.station',
+                        elementType: 'labels.text.fill',
+                        stylers: [{ color: '#5a5a5a' }]
+                    },
+                    // Administrative boundaries - Light
+                    {
+                        featureType: 'administrative',
+                        elementType: 'geometry.stroke',
+                        stylers: [{ color: '#c9c9c9' }, { weight: 1.2 }]
+                    },
+                    // Labels - Clear and readable
+                    {
+                        featureType: 'all',
+                        elementType: 'labels.text.fill',
+                        stylers: [{ color: '#4a4a4a' }]
+                    },
+                    {
+                        featureType: 'all',
+                        elementType: 'labels.text.stroke',
+                        stylers: [{ color: '#ffffff' }, { weight: 2 }]
+                    }
+                ]
+            });
+
+            // Initialize services
+            directionsService = new google.maps.DirectionsService();
+            directionsRenderer = new google.maps.DirectionsRenderer({
+                map: map,
+                suppressMarkers: false,
+                polylineOptions: {
+                    strokeColor: '#00652E',
+                    strokeWeight: 4
+                }
+            });
+            placesService = new google.maps.places.PlacesService(map);
+
+            // Initialize drawing manager
+            drawingManager = new google.maps.drawing.DrawingManager({
+                drawingMode: null,
+                drawingControl: false,
+                polygonOptions: {
+                    fillColor: '#00652E',
+                    fillOpacity: 0.2,
+                    strokeColor: '#00652E',
+                    strokeWeight: 2,
+                    editable: true
+                }
+            });
+            drawingManager.setMap(map);
+
+            // Load favorites from localStorage
+            loadFavoritesFromStorage();
+
+            // Initialize categories
+            initializeCategories();
+
+            // Load initial category (residential with existing data)
+            loadCategoryData('residential');
+        }
+
+        // Initialize category buttons
+        function initializeCategories() {
+            const categoryBar = document.getElementById('category-bar');
+
+            Object.values(CATEGORIES).forEach(category => {
+                const count = allProperties[category.id]?.length || 0;
+
+                const btn = document.createElement('button');
+                btn.className = `category-btn ${category.id === currentCategory ? 'active' : ''}`;
+                btn.onclick = () => switchCategory(category.id);
+                btn.innerHTML = `
+                    ${category.icon} ${category.name}
+                    ${count > 0 ? `<span class="badge">${count}</span>` : ''}
+                `;
+                btn.id = `category-${category.id}`;
+
+                categoryBar.appendChild(btn);
+            });
+
+            // Add separator
+            const separator = document.createElement('div');
+            separator.className = 'category-separator';
+            categoryBar.appendChild(separator);
+
+            // Add map control buttons
+            const controls = [
+                { icon: '🎯', text: 'Show All Properties', onclick: 'fitAllProperties()' },
+                { icon: '🔄', text: 'Reset View', onclick: 'resetMap()' },
+                { icon: '🚦', text: 'Traffic Layer', onclick: 'toggleTraffic(this)' },
+                { icon: '🏙️', text: '3D View', onclick: 'toggle3DView(this)' }
+            ];
+
+            controls.forEach(ctrl => {
+                const btn = document.createElement('button');
+                btn.className = 'map-control-btn-inline';
+                btn.setAttribute('onclick', ctrl.onclick);
+                btn.innerHTML = `${ctrl.icon} ${ctrl.text}`;
+                categoryBar.appendChild(btn);
+            });
+        }
+
+        // ============================================
+        // CATEGORY MANAGEMENT
+        // ============================================
+
+        function switchCategory(categoryId) {
+            console.log(`Switching to category: ${categoryId}`);
+
+            currentCategory = categoryId;
+
+            // Update category button states
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.id === `category-${categoryId}`);
+            });
+
+            // Load category data if not already loaded
+            if (!allProperties[categoryId] || allProperties[categoryId].length === 0) {
+                loadCategoryData(categoryId);
+            } else {
+                // Data already loaded, just render
+                renderCategory();
+            }
+        }
+
+        function loadCategoryData(categoryId) {
+            const category = CATEGORIES[categoryId];
+
+            console.log(`Loading data for ${category.name}...`);
+
+            // For residential, we have real data
+            if (categoryId === 'residential' && typeof EMBEDDED_PROPERTIES_DATA !== 'undefined') {
+                allProperties[categoryId] = EMBEDDED_PROPERTIES_DATA.properties.map(p => ({
+                    ...p,
+                    category: categoryId,
+                    categoryIcon: category.icon
+                }));
+
+                console.log(`Loaded ${allProperties[categoryId].length} residential properties`);
+                renderCategory();
+            } else {
+                // For other categories, generate sample data
+                allProperties[categoryId] = generateSampleData(categoryId);
+                renderCategory();
+            }
+        }
+
+        function renderCategory() {
+            const category = CATEGORIES[currentCategory];
+
+            // Update filters
+            renderFilters(category);
+
+            // Update category-specific tools
+            renderCategoryTools(category);
+
+            // Apply filters and display
+            applyFilters();
+        }
+
+        // ============================================
+        // DYNAMIC FILTER SYSTEM
+        // ============================================
+
+        function renderFilters(category) {
+            const filterBar = document.getElementById('filter-bar');
+            filterBar.innerHTML = '';
+
+            // Create filter rows (2 filters per row)
+            for (let i = 0; i < category.filters.length; i += 2) {
+                const row = document.createElement('div');
+                row.className = 'filter-row';
+
+                // First filter
+                row.appendChild(createFilterElement(category.filters[i]));
+
+                // Second filter (if exists)
+                if (i + 1 < category.filters.length) {
+                    row.appendChild(createFilterElement(category.filters[i + 1]));
+                }
+
+                filterBar.appendChild(row);
+            }
+        }
+
+        function createFilterElement(filter) {
+            const select = document.createElement('select');
+            select.id = `filter-${filter.id}`;
+            select.onchange = applyFilters;
+
+            // Add options
+            filter.options.forEach(option => {
+                const opt = document.createElement('option');
+                opt.value = option;
+
+                // Format display text
+                if (option === 'all') {
+                    opt.textContent = `All ${filter.label}`;
+                } else if (filter.id === 'sort') {
+                    const sortLabels = {
+                        'default': 'Sort By',
+                        'price-asc': 'Price: Low to High',
+                        'price-desc': 'Price: High to Low',
+                        'area-desc': 'Area: Largest'
+                    };
+                    opt.textContent = sortLabels[option] || option;
+                } else if (option.includes('-')) {
+                    // Range option
+                    const [min, max] = option.split('-');
+                    if (filter.id === 'price') {
+                        opt.textContent = max === '+' ? `Above ₹${min}L` : `₹${min}L - ₹${max}L`;
+                    } else {
+                        opt.textContent = max === '+' ? `${min}+` : `${min} - ${max}`;
+                    }
+                } else {
+                    opt.textContent = option;
+                }
+
+                select.appendChild(opt);
+            });
+
+            return select;
+        }
+
+        // ============================================
+        // PROPERTY FILTERING & DISPLAY
+        // ============================================
+
+        function applyFilters() {
+            const category = CATEGORIES[currentCategory];
+            const properties = allProperties[currentCategory] || [];
+
+            // Get filter values
+            const filterValues = {};
+            category.filters.forEach(filter => {
+                const element = document.getElementById(`filter-${filter.id}`);
+                if (element) {
+                    filterValues[filter.id] = element.value;
+                }
+            });
+
+            // Filter properties
+            filteredProperties = properties.filter(property => {
+                // City filter
+                if (filterValues.city && filterValues.city !== 'all' && property.city !== filterValues.city) {
+                    return false;
+                }
+
+                // Category-specific filters
+                if (currentCategory === 'residential') {
+                    // BHK filter
+                    if (filterValues.bhk && filterValues.bhk !== 'all') {
+                        const bhk = parseInt(property.configuration);
+                        const filterBhk = parseInt(filterValues.bhk);
+                        if (isNaN(bhk) || (filterValues.bhk === '5+' ? bhk < 5 : bhk !== filterBhk)) {
+                            return false;
+                        }
+                    }
+
+                    // Price filter
+                    if (filterValues.price && filterValues.price !== 'all') {
+                        const priceValue = parsePriceToLakhs(property.price);
+                        const [min, max] = filterValues.price.split('-').map(v => v === '+' ? Infinity : parseFloat(v));
+                        if (priceValue < min || (max && priceValue >= max)) {
+                            return false;
+                        }
+                    }
+                }
+
+                return true;
+            });
+
+            // Sort
+            if (filterValues.sort === 'price-asc') {
+                filteredProperties.sort((a, b) => parsePriceToLakhs(a.price) - parsePriceToLakhs(b.price));
+            } else if (filterValues.sort === 'price-desc') {
+                filteredProperties.sort((a, b) => parsePriceToLakhs(b.price) - parsePriceToLakhs(a.price));
+            } else if (filterValues.sort === 'area-desc') {
+                filteredProperties.sort((a, b) => {
+                    const areaA = parseInt(a.area_sq_ft || a.carpet_area || a.store_area || 0);
+                    const areaB = parseInt(b.area_sq_ft || b.carpet_area || b.store_area || 0);
+                    return areaB - areaA;
+                });
+            }
+
+            // Update count
+            document.getElementById('property-count').textContent =
+                `${filteredProperties.length} ${filteredProperties.length === 1 ? 'Property' : 'Properties'}`;
+
+            // Display
+            displayProperties();
+            updateMapMarkers();
+        }
+
+        function displayProperties() {
+            const listContainer = document.getElementById('property-list');
+            const category = CATEGORIES[currentCategory];
+
+            if (filteredProperties.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">${category.icon}</div>
+                        <h3>No Properties Found</h3>
+                        <p>Try adjusting your filters or switch categories</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listContainer.innerHTML = filteredProperties.map(property => {
+                const isFavorite = favorites[currentCategory]?.has(property.id);
+                const specs = category.specs.slice(0, 3); // Show first 3 specs on card
+
+                return `
+                    <div class="property-card ${selectedProperty?.id === property.id ? 'selected' : ''}"
+                         onclick="selectProperty(${property.id})"
+                         data-property-id="${property.id}">
+                        <div class="property-image">
+                            ${category.icon}
+                            <span class="property-badge">${property.city}</span>
+                            <span class="category-badge">${category.name}</span>
+                            <button class="favorite-btn ${isFavorite ? 'active' : ''}"
+                                    onclick="toggleFavorite(event, ${property.id})">
+                                ${isFavorite ? '❤️' : '🤍'}
+                            </button>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-price">${property[category.priceField] || property.price || 'Price on request'}</div>
+                            <div class="property-title">${property.name}</div>
+                            <div class="property-location">📍 ${property.area}</div>
+                            <div class="property-specs">
+                                ${specs.map(spec => {
+                                    const value = property[spec.key];
+                                    if (!value || value === 'N/A') return '';
+                                    return `<div class="spec-item">${spec.icon} ${value}${spec.suffix || ''}</div>`;
+                                }).join('')}
+                            </div>
+                            <div class="property-actions">
+                                <button class="action-btn primary" onclick="viewDetails(event, ${property.id})">
+                                    👁️ View
+                                </button>
+                                <button class="action-btn" onclick="shareProperty(event, ${property.id})">
+                                    📤
+                                </button>
+                                <button class="action-btn" onclick="getDirectionsTo(event, ${property.id})">
+                                    🚗
+                                </button>
+                                <button class="action-btn" onclick="showNearbyMenu(event, ${property.id})">
+                                    📍 Nearby
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ============================================
+        // MAP MANAGEMENT
+        // ============================================
+
+        // Create custom marker icon with SVG
+        function createCustomMarkerIcon(emoji, color, priceText, isSelected) {
+            const size = isSelected ? 50 : 40;
+            const pinHeight = isSelected ? 65 : 52;
+            const fontSize = isSelected ? 18 : 14;
+            const priceFontSize = isSelected ? 11 : 9;
+            const strokeWidth = isSelected ? 3 : 2;
+
+            // Create SVG marker with pin shape and price label
+            const svg = `
+                <svg width="${size}" height="${pinHeight}" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Drop shadow -->
+                    <defs>
+                        <filter id="shadow${isSelected ? 'Selected' : ''}" x="-50%" y="-50%" width="200%" height="200%">
+                            <feDropShadow dx="0" dy="2" stdDeviation="${isSelected ? 3 : 2}" flood-opacity="0.4"/>
+                        </filter>
+                    </defs>
+
+                    <!-- Pin shape -->
+                    <path d="M ${size/2} ${pinHeight}
+                             Q ${size/2} ${pinHeight - 10} ${size/2} ${size * 0.85}
+                             A ${size/2.5} ${size/2.5} 0 1 1 ${size/2} ${size * 0.15}
+                             Q ${size/2} ${size * 0.85} ${size/2} ${pinHeight}"
+                          fill="${color}"
+                          stroke="white"
+                          stroke-width="${strokeWidth}"
+                          filter="url(#shadow${isSelected ? 'Selected' : ''})"
+                    />
+
+                    <!-- Inner circle for emoji -->
+                    <circle cx="${size/2}" cy="${size/2.2}" r="${size/3.5}" fill="white" opacity="0.95"/>
+
+                    <!-- Emoji -->
+                    <text x="${size/2}" y="${size/2.2 + fontSize/3}"
+                          font-size="${fontSize}"
+                          text-anchor="middle"
+                          font-family="Arial, sans-serif">
+                        ${emoji}
+                    </text>
+
+                    <!-- Price label background -->
+                    <rect x="${size * 0.1}" y="${size * 0.85}"
+                          width="${size * 0.8}" height="${size * 0.4}"
+                          rx="3"
+                          fill="white"
+                          stroke="${color}"
+                          stroke-width="1"
+                          opacity="0.95"/>
+
+                    <!-- Price text -->
+                    <text x="${size/2}" y="${size * 0.85 + size * 0.28}"
+                          font-size="${priceFontSize}"
+                          font-weight="bold"
+                          text-anchor="middle"
+                          fill="${color}"
+                          font-family="Arial, sans-serif">
+                        ${priceText.length > 10 ? priceText.substring(0, 10) : priceText}
+                    </text>
+                </svg>
+            `;
+
+            // Convert SVG to data URL
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        function updateMapMarkers() {
+            // Clear existing markers
+            markers.forEach(marker => marker.setMap(null));
+            markers = [];
+
+            const category = CATEGORIES[currentCategory];
+            const bounds = new google.maps.LatLngBounds();
+
+            filteredProperties.forEach(property => {
+                // Create custom marker icon with price label
+                const priceText = property[category.priceField] || property.price || 'N/A';
+
+                const marker = new google.maps.Marker({
+                    position: property.coordinates,
+                    map: map,
+                    title: property.name,
+                    icon: {
+                        url: createCustomMarkerIcon(category.icon, category.color, priceText, false),
+                        scaledSize: new google.maps.Size(40, 52),
+                        anchor: new google.maps.Point(20, 52)
+                    },
+                    property: property,
+                    zIndex: 100
+                });
+
+                marker.addListener('click', () => {
+                    selectProperty(property.id);
+                });
+
+                markers.push(marker);
+                bounds.extend(property.coordinates);
+            });
+
+            // Fit bounds if properties exist
+            if (filteredProperties.length > 0) {
+                map.fitBounds(bounds);
+
+                google.maps.event.addListenerOnce(map, 'bounds_changed', function() {
+                    if (map.getZoom() > 15) {
+                        map.setZoom(15);
+                    }
+                });
+            }
+        }
+
+        // ============================================
+        // PROPERTY SELECTION & DETAILS
+        // ============================================
+
+        function selectProperty(propertyId) {
+            selectedProperty = (allProperties[currentCategory] || []).find(p => p.id === propertyId);
+
+            if (!selectedProperty) return;
+
+            // Update card selection
+            document.querySelectorAll('.property-card').forEach(card => {
+                card.classList.toggle('selected', parseInt(card.dataset.propertyId) === propertyId);
+            });
+
+            // Center map on property
+            map.panTo(selectedProperty.coordinates);
+            map.setZoom(15);
+
+            // Highlight marker
+            const category = CATEGORIES[currentCategory];
+            markers.forEach(marker => {
+                const isSelected = marker.property.id === propertyId;
+                const priceText = marker.property[category.priceField] || marker.property.price || 'N/A';
+
+                marker.setIcon({
+                    url: createCustomMarkerIcon(category.icon, category.color, priceText, isSelected),
+                    scaledSize: new google.maps.Size(isSelected ? 50 : 40, isSelected ? 65 : 52),
+                    anchor: new google.maps.Point(isSelected ? 25 : 20, isSelected ? 65 : 52)
+                });
+                marker.setZIndex(isSelected ? 1000 : 100);
+            });
+
+            // Scroll card into view
+            const card = document.querySelector(`[data-property-id="${propertyId}"]`);
+            if (card) {
+                card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        function viewDetails(event, propertyId) {
+            event?.stopPropagation();
+
+            const property = (allProperties[currentCategory] || []).find(p => p.id === propertyId);
+            if (!property) return;
+
+            selectedProperty = property;
+            const category = CATEGORIES[currentCategory];
+
+            // Populate details
+            document.getElementById('details-image').textContent = category.icon;
+            document.getElementById('details-price').textContent = property[category.priceField] || property.price || 'Price on request';
+            document.getElementById('details-title').textContent = property.name;
+            document.getElementById('details-location').innerHTML = `📍 ${property.area}, ${property.city}`;
+            document.getElementById('details-description').textContent = property.description || 'No description available.';
+
+            // Build dynamic grid
+            const grid = document.getElementById('details-grid');
+            grid.innerHTML = category.specs.map(spec => `
+                <div class="detail-card">
+                    <label>${spec.label}</label>
+                    <div class="value">${property[spec.key] || 'N/A'}${property[spec.key] ? (spec.suffix || '') : ''}</div>
+                </div>
+            `).join('');
+
+            // Build nearby actions
+            const nearbyActions = document.getElementById('details-nearby-actions');
+            if (category.tools && category.tools.length > 0) {
+                nearbyActions.innerHTML = category.tools.map(tool => `
+                    <button class="action-btn" onclick="runNearbyFromDetails('${tool.id}')">
+                        ${tool.icon} ${tool.name}
+                    </button>
+                `).join('');
+            } else {
+                nearbyActions.innerHTML = '<p style="font-size: 13px; color: #666;">No nearby search tools available for this category</p>';
+            }
+
+            // Show panel
+            document.getElementById('details-panel').classList.add('active');
+        }
+
+        function closeDetails() {
+            document.getElementById('details-panel').classList.remove('active');
+        }
+
+        // ============================================
+        // FAVORITES & COLLECTIONS
+        // ============================================
+
+        function toggleFavorite(event, propertyId) {
+            event?.stopPropagation();
+
+            if (!favorites[currentCategory]) {
+                favorites[currentCategory] = new Set();
+            }
+
+            if (favorites[currentCategory].has(propertyId)) {
+                favorites[currentCategory].delete(propertyId);
+            } else {
+                favorites[currentCategory].add(propertyId);
+            }
+
+            // Save to localStorage
+            saveFavoritesToStorage();
+
+            // Update UI
+            applyFilters();
+            updateFavoritesList();
+            updateCategoryBadges();
+        }
+
+        function loadFavoritesFromStorage() {
+            const saved = localStorage.getItem('cbre-universal-favorites');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                favorites = {};
+                Object.keys(parsed).forEach(cat => {
+                    favorites[cat] = new Set(parsed[cat]);
+                });
+            }
+        }
+
+        function saveFavoritesToStorage() {
+            const toSave = {};
+            Object.keys(favorites).forEach(cat => {
+                toSave[cat] = [...favorites[cat]];
+            });
+            localStorage.setItem('cbre-universal-favorites', JSON.stringify(toSave));
+        }
+
+        function updateFavoritesList() {
+            const favoritesList = document.getElementById('favorites-list');
+
+            // Collect all favorites across categories
+            const allFavorites = [];
+            Object.keys(favorites).forEach(catId => {
+                const catFavorites = (allProperties[catId] || []).filter(p => favorites[catId]?.has(p.id));
+                allFavorites.push(...catFavorites);
+            });
+
+            if (allFavorites.length === 0) {
+                favoritesList.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">❤️</div>
+                        <h3>No Favorites Yet</h3>
+                        <p>Click the heart icon on properties to save them here</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Display favorites grouped by category
+            favoritesList.innerHTML = allFavorites.map(property => {
+                const category = CATEGORIES[property.category];
+                return `
+                    <div class="property-card" onclick="switchCategory('${property.category}'); selectProperty(${property.id})" data-property-id="${property.id}">
+                        <div class="property-image">
+                            ${category.icon}
+                            <span class="property-badge">${property.city}</span>
+                            <span class="category-badge">${category.name}</span>
+                            <button class="favorite-btn active" onclick="toggleFavorite(event, ${property.id})">❤️</button>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-price">${property[category.priceField] || property.price || 'Price on request'}</div>
+                            <div class="property-title">${property.name}</div>
+                            <div class="property-location">📍 ${property.area}</div>
+                            <div class="property-actions">
+                                <button class="action-btn primary" onclick="viewDetails(event, ${property.id})">👁️ View</button>
+                                <button class="action-btn" onclick="shareProperty(event, ${property.id})">📤</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateCategoryBadges() {
+            Object.keys(CATEGORIES).forEach(catId => {
+                const btn = document.getElementById(`category-${catId}`);
+                const count = allProperties[catId]?.length || 0;
+
+                if (btn && count > 0) {
+                    const badge = btn.querySelector('.badge');
+                    if (badge) {
+                        badge.textContent = count;
+                    } else {
+                        btn.innerHTML += ` <span class="badge">${count}</span>`;
+                    }
+                }
+            });
+        }
+
+        // ============================================
+        // CATEGORY-SPECIFIC TOOLS
+        // ============================================
+
+        function renderCategoryTools(category) {
+            const toolsContainer = document.getElementById('category-tools');
+
+            if (!category.tools || category.tools.length === 0) {
+                toolsContainer.innerHTML = '';
+                return;
+            }
+
+            toolsContainer.innerHTML = category.tools.map(tool => `
+                <div class="tool-section">
+                    <h3>${tool.icon} ${tool.name}</h3>
+                    <p style="font-size: 13px; color: var(--cbre-dark-gray); margin-bottom: 12px;">
+                        ${getToolDescription(tool)}
+                    </p>
+                    <button onclick="runCategoryTool('${tool.id}')">Run Analysis</button>
+                </div>
+            `).join('');
+        }
+
+        function getToolDescription(tool) {
+            const descriptions = {
+                'school-nearby': 'Find schools within 2km radius of selected property',
+                'hospital-nearby': 'Find hospitals and clinics nearby',
+                'metro-nearby': 'Find metro and transit stations within 2km radius',
+                'transit-access': 'Analyze proximity to metro and bus stations',
+                'food-courts': 'Map restaurants and food courts in the area',
+                'footfall-analysis': 'View footfall heat map for the location',
+                'competitor-map': 'Identify competing retail outlets'
+            };
+            return descriptions[tool.id] || 'Run this analysis tool';
+        }
+
+        function runCategoryTool(toolId) {
+            if (!selectedProperty) {
+                alert('Please select a property first');
+                return;
+            }
+
+            const tool = CATEGORIES[currentCategory].tools.find(t => t.id === toolId);
+            if (!tool) return;
+
+            // Search nearby based on tool type
+            if (tool.type === 'nearby') {
+                searchNearbyCategory(selectedProperty.coordinates, tool.category, tool.name);
+            } else {
+                alert(`${tool.name} analysis coming soon!`);
+            }
+        }
+
+        function searchNearbyCategory(location, category, categoryName) {
+            console.log(`Searching for ${category} near`, location);
+
+            const request = {
+                location: location,
+                radius: 2000, // 2km radius
+                type: category
+            };
+
+            placesService.nearbySearch(request, (results, status) => {
+                if (status === google.maps.places.PlacesServiceStatus.OK && results) {
+                    console.log(`Found ${results.length} ${categoryName}`);
+
+                    // Clear previous nearby markers
+                    markers.filter(m => m.isNearby).forEach(m => m.setMap(null));
+                    markers = markers.filter(m => !m.isNearby);
+
+                    // Add markers for each result
+                    results.slice(0, 10).forEach((place, index) => { // Limit to 10 results
+                        const marker = new google.maps.Marker({
+                            position: place.geometry.location,
+                            map: map,
+                            title: place.name,
+                            icon: {
+                                url: 'http://maps.google.com/mapfiles/ms/icons/blue-dot.png'
+                            }
+                        });
+
+                        // Calculate distance from property
+                        const distance = google.maps.geometry.spherical.computeDistanceBetween(
+                            new google.maps.LatLng(location.lat, location.lng),
+                            place.geometry.location
+                        );
+                        const distanceKm = (distance / 1000).toFixed(2);
+                        const distanceM = Math.round(distance);
+
+                        // Add info window with distance and route button
+                        const infoWindow = new google.maps.InfoWindow({
+                            content: `
+                                <div style="padding: 10px; min-width: 200px;">
+                                    <strong style="font-size: 14px;">${place.name}</strong><br>
+                                    <small style="color: #666;">${place.vicinity || ''}</small><br>
+                                    ${place.rating ? `<div style="margin: 4px 0;">⭐ ${place.rating}</div>` : ''}
+                                    <div style="margin: 6px 0; padding: 4px 8px; background: #E8F5E9; border-radius: 4px; font-weight: 600; color: #00652E;">
+                                        📍 ${distanceKm} km (${distanceM}m) from property
+                                    </div>
+                                    <button onclick="calculateRouteFromProperty('${place.name.replace(/'/g, "\\'")}', ${place.geometry.location.lat()}, ${place.geometry.location.lng()})"
+                                            style="width: 100%; margin-top: 8px; padding: 8px; background: #00652E; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 600;">
+                                        🚗 Get Directions from Property
+                                    </button>
+                                </div>
+                            `
+                        });
+
+                        marker.addListener('click', () => {
+                            infoWindow.open(map, marker);
+                        });
+
+                        marker.isNearby = true;
+                        marker.nearbyPlace = place;
+                        markers.push(marker);
+                    });
+
+                    // Draw search radius circle
+                    const circle = new google.maps.Circle({
+                        map: map,
+                        center: location,
+                        radius: 2000,
+                        fillColor: '#00652E',
+                        fillOpacity: 0.1,
+                        strokeColor: '#00652E',
+                        strokeWeight: 1
+                    });
+                    overlays.push(circle);
+
+                    alert(`Found ${results.length} ${categoryName} within 2km. Showing top 10 on map (blue markers).`);
+                } else {
+                    alert(`No ${categoryName} found nearby. Status: ${status}`);
+                }
+            });
+        }
+
+        // ============================================
+        // SAMPLE DATA GENERATION
+        // ============================================
+
+        function generateSampleData(categoryId) {
+            const category = CATEGORIES[categoryId];
+            const cities = category.filters.find(f => f.id === 'city').options.filter(o => o !== 'all');
+            const samples = [];
+
+            // Generate 20 sample properties for demonstration
+            for (let i = 1; i <= 20; i++) {
+                const city = cities[Math.floor(Math.random() * cities.length)];
+                const lat = 12.9716 + (Math.random() - 0.5) * 0.5;
+                const lng = 77.5946 + (Math.random() - 0.5) * 0.5;
+
+                const sample = {
+                    id: i,
+                    name: `${category.name} Property ${i}`,
+                    city: city,
+                    area: `Area ${i}`,
+                    category: categoryId,
+                    categoryIcon: category.icon,
+                    coordinates: { lat, lng },
+                    description: `Sample ${category.name.toLowerCase()} property for demonstration purposes.`
+                };
+
+                // Add category-specific fields
+                switch(categoryId) {
+                    case 'commercial':
+                        sample.lease_price = `₹${(Math.random() * 5 + 1).toFixed(1)}L/mo`;
+                        sample.total_floors = Math.floor(Math.random() * 20) + 1;
+                        sample.carpet_area = Math.floor(Math.random() * 10000) + 1000;
+                        sample.workstations = Math.floor(Math.random() * 100) + 10;
+                        sample.parking = Math.floor(Math.random() * 50) + 5;
+                        break;
+                    case 'retail':
+                        sample.rent_per_sqft = `₹${Math.floor(Math.random() * 500) + 100}/sqft`;
+                        sample.store_area = Math.floor(Math.random() * 2000) + 500;
+                        sample.frontage_width = Math.floor(Math.random() * 50) + 10;
+                        sample.floor_level = `Level ${Math.floor(Math.random() * 3)}`;
+                        sample.footfall = `${Math.floor(Math.random() * 10000) + 1000}/day`;
+                        break;
+                    case 'industrial':
+                        sample.lease_yearly = `₹${(Math.random() * 50 + 10).toFixed(1)}L/year`;
+                        sample.built_area = Math.floor(Math.random() * 50000) + 10000;
+                        sample.clear_height = Math.floor(Math.random() * 20) + 15;
+                        sample.power_load = Math.floor(Math.random() * 500) + 100;
+                        sample.loading_docks = Math.floor(Math.random() * 10) + 2;
+                        break;
+                    case 'warehouse':
+                        sample.cost_per_sqft = `₹${Math.floor(Math.random() * 50) + 20}/sqft`;
+                        sample.storage_area = Math.floor(Math.random() * 100000) + 20000;
+                        sample.dock_doors = Math.floor(Math.random() * 15) + 3;
+                        sample.racking_height = Math.floor(Math.random() * 30) + 15;
+                        sample.yard_space = Math.floor(Math.random() * 20000) + 5000;
+                        break;
+                    case 'land':
+                        sample.price_per_acre = `₹${(Math.random() * 10 + 1).toFixed(1)}Cr/acre`;
+                        sample.plot_area = (Math.random() * 5 + 0.5).toFixed(2);
+                        sample.fsi = (Math.random() * 2 + 1).toFixed(2);
+                        sample.road_width = Math.floor(Math.random() * 40) + 20;
+                        sample.corner_plot = Math.random() > 0.5 ? 'Yes' : 'No';
+                        break;
+                }
+
+                samples.push(sample);
+            }
+
+            console.log(`Generated ${samples.length} sample ${category.name} properties`);
+            return samples;
+        }
+
+        // ============================================
+        // UTILITY FUNCTIONS
+        // ============================================
+
+        function parsePriceToLakhs(priceStr) {
+            if (!priceStr) return 0;
+            const match = priceStr.match(/([\d.]+)\s*(L|Cr)/);
+            if (!match) return 0;
+            const value = parseFloat(match[1]);
+            return match[2] === 'Cr' ? value * 100 : value;
+        }
+
+        function clearFilters() {
+            const category = CATEGORIES[currentCategory];
+            category.filters.forEach(filter => {
+                const element = document.getElementById(`filter-${filter.id}`);
+                if (element) {
+                    element.value = 'all';
+                }
+            });
+            applyFilters();
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-nav button').forEach((btn, index) => {
+                btn.classList.remove('active');
+                if ((tab === 'properties' && index === 0) ||
+                    (tab === 'tools' && index === 1) ||
+                    (tab === 'favorites' && index === 2)) {
+                    btn.classList.add('active');
+                }
+            });
+
+            document.getElementById('properties-tab').style.display = tab === 'properties' ? 'block' : 'none';
+            document.getElementById('tools-tab').classList.toggle('active', tab === 'tools');
+            document.getElementById('favorites-tab').classList.toggle('active', tab === 'favorites');
+
+            if (tab === 'favorites') {
+                updateFavoritesList();
+            }
+        }
+
+        // ============================================
+        // NEARBY SEARCH MENU
+        // ============================================
+
+        let currentNearbyProperty = null;
+
+        function showNearbyMenu(event, propertyId) {
+            event?.stopPropagation();
+
+            const property = (allProperties[currentCategory] || []).find(p => p.id === propertyId);
+            if (!property) return;
+
+            currentNearbyProperty = property;
+            const category = CATEGORIES[currentCategory];
+
+            // Get button position
+            const button = event.target;
+            const rect = button.getBoundingClientRect();
+
+            // Build dropdown menu
+            const dropdown = document.getElementById('nearby-dropdown');
+
+            if (category.tools && category.tools.length > 0) {
+                dropdown.innerHTML = category.tools.map(tool => `
+                    <div class="nearby-dropdown-item" onclick="runNearbyFromCard('${tool.id}')">
+                        ${tool.icon} ${tool.name}
+                    </div>
+                `).join('');
+
+                // Show dropdown first to calculate its height
+                dropdown.classList.add('active');
+
+                // Calculate position
+                const dropdownHeight = dropdown.offsetHeight;
+                const viewportHeight = window.innerHeight;
+                const spaceBelow = viewportHeight - rect.bottom;
+                const spaceAbove = rect.top;
+
+                // Position dropdown - prefer below, but show above if not enough space
+                if (spaceBelow >= dropdownHeight + 10) {
+                    // Show below button
+                    dropdown.style.left = rect.left + 'px';
+                    dropdown.style.top = (rect.bottom + 5) + 'px';
+                    dropdown.style.bottom = 'auto';
+                } else if (spaceAbove >= dropdownHeight + 10) {
+                    // Show above button
+                    dropdown.style.left = rect.left + 'px';
+                    dropdown.style.bottom = (viewportHeight - rect.top + 5) + 'px';
+                    dropdown.style.top = 'auto';
+                } else {
+                    // Show at best available position (centered in viewport)
+                    dropdown.style.left = rect.left + 'px';
+                    dropdown.style.top = Math.max(10, (viewportHeight - dropdownHeight) / 2) + 'px';
+                    dropdown.style.bottom = 'auto';
+                }
+            } else {
+                alert('No nearby search tools available for this category');
+            }
+        }
+
+        function runNearbyFromCard(toolId) {
+            // Hide dropdown
+            document.getElementById('nearby-dropdown').classList.remove('active');
+
+            if (!currentNearbyProperty) {
+                alert('Please select a property first');
+                return;
+            }
+
+            // Select the property first
+            selectProperty(currentNearbyProperty.id);
+
+            // Run the tool
+            const category = CATEGORIES[currentCategory];
+            const tool = category.tools.find(t => t.id === toolId);
+
+            if (tool && tool.type === 'nearby') {
+                searchNearbyCategory(currentNearbyProperty.coordinates, tool.category, tool.name);
+            } else {
+                alert(`${tool.name} feature coming soon!`);
+            }
+        }
+
+        function runNearbyFromDetails(toolId) {
+            if (!selectedProperty) {
+                alert('Please select a property first');
+                return;
+            }
+
+            const category = CATEGORIES[currentCategory];
+            const tool = category.tools.find(t => t.id === toolId);
+
+            if (tool && tool.type === 'nearby') {
+                searchNearbyCategory(selectedProperty.coordinates, tool.category, tool.name);
+            } else {
+                alert(`${tool.name} feature coming soon!`);
+            }
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('nearby-dropdown');
+            if (!e.target.closest('.action-btn') && !e.target.closest('.nearby-dropdown')) {
+                dropdown.classList.remove('active');
+            }
+        });
+
+        // ============================================
+        // ACTION HANDLERS
+        // ============================================
+
+        function shareProperty(event, propertyId) {
+            event?.stopPropagation();
+
+            const property = propertyId ?
+                (allProperties[currentCategory] || []).find(p => p.id === propertyId) :
+                selectedProperty;
+
+            if (!property) return;
+
+            const category = CATEGORIES[property.category];
+            const shareText = `Check out this ${category.name} property:\n${property.name}\n${property[category.priceField] || property.price}\n${property.area}, ${property.city}\nLat: ${property.coordinates.lat}, Lng: ${property.coordinates.lng}`;
+
+            if (navigator.share) {
+                navigator.share({ title: property.name, text: shareText });
+            } else {
+                navigator.clipboard.writeText(shareText);
+                alert('Property details copied to clipboard!');
+            }
+        }
+
+        function getDirectionsTo(event, propertyId) {
+            event?.stopPropagation();
+
+            const property = (allProperties[currentCategory] || []).find(p => p.id === propertyId);
+            if (!property) return;
+
+            // Switch to tools tab
+            switchTab('tools');
+
+            // Fill destination with property location
+            document.getElementById('route-end').value = `${property.area}, ${property.city}`;
+
+            // Clear start field - let user enter manually or use current location
+            document.getElementById('route-start').value = '';
+            document.getElementById('route-start').placeholder = 'Enter start address or click "Use My Location"';
+
+            // Show helpful message
+            alert('Destination set! Enter your starting location and click "Calculate Route"');
+        }
+
+        function getDirections() {
+            if (selectedProperty) {
+                getDirectionsTo(null, selectedProperty.id);
+            }
+        }
+
+        function useMyLocation() {
+            if (!navigator.geolocation) {
+                alert('Geolocation is not supported by your browser');
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const lat = position.coords.latitude.toFixed(6);
+                    const lng = position.coords.longitude.toFixed(6);
+                    document.getElementById('route-start').value = `${lat}, ${lng}`;
+                    console.log('Current location set:', lat, lng);
+                },
+                (error) => {
+                    alert('Unable to get your location: ' + error.message);
+                }
+            );
+        }
+
+        function calculateRoute() {
+            const start = document.getElementById('route-start').value;
+            const end = document.getElementById('route-end').value;
+            const mode = document.getElementById('route-mode').value;
+
+            if (!start || !end) {
+                alert('Please enter both start and end locations');
+                return;
+            }
+
+            console.log(`Calculating route from "${start}" to "${end}" via ${mode}`);
+
+            directionsService.route({
+                origin: start,
+                destination: end,
+                travelMode: google.maps.TravelMode[mode]
+            }, (result, status) => {
+                if (status === 'OK') {
+                    directionsRenderer.setDirections(result);
+                    const route = result.routes[0].legs[0];
+
+                    // Show route info
+                    const modeEmoji = {
+                        'DRIVING': '🚗',
+                        'WALKING': '🚶',
+                        'TRANSIT': '🚇',
+                        'BICYCLING': '🚴'
+                    };
+
+                    const modeName = {
+                        'DRIVING': 'Driving',
+                        'WALKING': 'Walking',
+                        'TRANSIT': 'Public Transit',
+                        'BICYCLING': 'Bicycling'
+                    };
+
+                    // Show route summary panel
+                    showRouteSummary(
+                        'Route Calculated',
+                        route.distance.text,
+                        route.duration.text,
+                        modeName[mode],
+                        modeEmoji[mode]
+                    );
+
+                    console.log('Route calculated successfully');
+                } else {
+                    alert('Could not calculate route.\n\nReason: ' + status + '\n\nTip: Check that addresses are valid.');
+                    console.error('Route calculation failed:', status);
+                }
+            });
+        }
+
+        function clearRoute() {
+            // Clear route from map
+            if (directionsRenderer) {
+                directionsRenderer.setDirections({routes: []});
+            }
+
+            // Clear input fields
+            document.getElementById('route-start').value = '';
+            document.getElementById('route-end').value = '';
+
+            console.log('Route cleared');
+        }
+
+        // Calculate route from selected property to nearby place (school, hospital, etc.)
+        // Show route summary panel
+        function showRouteSummary(title, distance, duration, mode, modeIcon) {
+            document.getElementById('route-summary-title').textContent = title;
+            document.getElementById('route-summary-icon').textContent = modeIcon;
+            document.getElementById('route-distance').textContent = distance;
+            document.getElementById('route-duration').textContent = duration;
+            document.getElementById('route-mode').textContent = mode;
+            document.getElementById('route-summary-panel').classList.add('active');
+        }
+
+        function closeRouteSummary() {
+            document.getElementById('route-summary-panel').classList.remove('active');
+        }
+
+        function calculateRouteFromProperty(placeName, placeLat, placeLng) {
+            if (!selectedProperty) {
+                alert('Please select a property first');
+                return;
+            }
+
+            console.log(`Calculating route from property to ${placeName}`);
+
+            // Auto-fill route planner
+            const propertyCoords = `${selectedProperty.coordinates.lat}, ${selectedProperty.coordinates.lng}`;
+            const placeCoords = `${placeLat}, ${placeLng}`;
+
+            document.getElementById('route-start').value = propertyCoords;
+            document.getElementById('route-end').value = placeCoords;
+
+            // Enable 3D view automatically
+            if (map.getTilt() === 0) {
+                map.setTilt(45);
+                map.setZoom(Math.max(16, map.getZoom()));
+
+                // Update 3D View button to active state
+                const btn3D = document.querySelector('.map-control-btn-inline[onclick*="toggle3DView"]');
+                if (btn3D) {
+                    btn3D.classList.add('active');
+                }
+
+                console.log('3D view enabled for route visualization');
+            }
+
+            // Calculate route with driving mode
+            directionsService.route({
+                origin: new google.maps.LatLng(selectedProperty.coordinates.lat, selectedProperty.coordinates.lng),
+                destination: new google.maps.LatLng(placeLat, placeLng),
+                travelMode: google.maps.TravelMode.DRIVING
+            }, (result, status) => {
+                if (status === 'OK') {
+                    directionsRenderer.setDirections(result);
+                    const route = result.routes[0].legs[0];
+
+                    // Show route summary panel
+                    showRouteSummary(
+                        `Route to ${placeName}`,
+                        route.distance.text,
+                        route.duration.text,
+                        'Driving',
+                        '🚗'
+                    );
+
+                    console.log(`Route calculated: ${route.distance.text}, ${route.duration.text}`);
+                } else {
+                    alert(`Could not calculate route to ${placeName}\n\nReason: ${status}`);
+                    console.error('Route calculation failed:', status);
+                }
+            });
+        }
+
+        function addToCollection() {
+            alert('Collections feature coming soon!');
+        }
+
+        function showCollections() {
+            alert('Collections feature coming soon!');
+        }
+
+        function showShareMenu() {
+            alert('Bulk share feature coming soon!');
+        }
+
+        // Map control functions
+        function fitAllProperties() {
+            if (markers.length === 0) {
+                alert('No properties to show. Try adjusting filters.');
+                return;
+            }
+
+            const bounds = new google.maps.LatLngBounds();
+            markers.forEach(marker => {
+                if (!marker.isNearby) { // Only fit property markers, not nearby search results
+                    bounds.extend(marker.getPosition());
+                }
+            });
+            map.fitBounds(bounds);
+
+            // Adjust zoom if too close
+            google.maps.event.addListenerOnce(map, 'bounds_changed', function() {
+                if (map.getZoom() > 15) {
+                    map.setZoom(15);
+                }
+            });
+        }
+
+        function resetMap() {
+            // Reset to default location (Bangalore)
+            map.setCenter({ lat: 12.9716, lng: 77.5946 });
+            map.setZoom(12);
+
+            // Clear any routes
+            if (directionsRenderer) {
+                directionsRenderer.setDirections({routes: []});
+            }
+
+            // Clear nearby search results (blue markers)
+            markers.filter(m => m.isNearby).forEach(m => m.setMap(null));
+            markers = markers.filter(m => !m.isNearby);
+
+            // Clear circles and overlays
+            overlays.forEach(o => o.setMap(null));
+            overlays = [];
+
+            // Clear route planner inputs
+            document.getElementById('route-start').value = '';
+            document.getElementById('route-end').value = '';
+
+            console.log('Map reset to default view');
+        }
+
+        // Traffic layer toggle
+        let trafficLayer = null;
+
+        function toggleTraffic(btn) {
+            if (!trafficLayer) {
+                trafficLayer = new google.maps.TrafficLayer();
+            }
+
+            if (btn.classList.contains('active')) {
+                trafficLayer.setMap(null);
+                btn.classList.remove('active');
+                console.log('Traffic layer hidden');
+            } else {
+                trafficLayer.setMap(map);
+                btn.classList.add('active');
+                console.log('Traffic layer shown');
+            }
+        }
+
+        // ============================================
+        // 3D VIEW
+        // ============================================
+
+        function toggle3DView(btn) {
+            const currentTilt = map.getTilt();
+
+            if (currentTilt === 0) {
+                // Enable 3D view - switch to satellite hybrid for 3D buildings
+                map.setMapTypeId('satellite');
+                map.setTilt(45);
+                map.setZoom(Math.max(17, map.getZoom())); // Zoom in more for 3D
+                btn.classList.add('active');
+                console.log('3D satellite view enabled');
+            } else {
+                // Disable 3D view - back to styled roadmap
+                map.setMapTypeId('roadmap');
+                map.setTilt(0);
+                btn.classList.remove('active');
+                console.log('2D roadmap view enabled');
+            }
+        }
+
+        // Global search
+        document.getElementById('global-search')?.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+
+            if (!searchTerm) {
+                applyFilters();
+                return;
+            }
+
+            filteredProperties = (allProperties[currentCategory] || []).filter(property => {
+                return property.name.toLowerCase().includes(searchTerm) ||
+                       property.area.toLowerCase().includes(searchTerm) ||
+                       property.city.toLowerCase().includes(searchTerm);
+            });
+
+            document.getElementById('property-count').textContent =
+                `${filteredProperties.length} ${filteredProperties.length === 1 ? 'Property' : 'Properties'}`;
+
+            displayProperties();
+            updateMapMarkers();
+        });
+    </script>
+
+    <!-- Load residential property data (existing data) -->
+    <script src="data/properties_data.js"></script>
+</body>
+</html>
